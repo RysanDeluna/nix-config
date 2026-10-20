@@ -4,6 +4,7 @@ local servers = {
 	"lua_ls",
 	"nixd",
 	"pyright",
+	"emmet_ls",
 }
 
 -- Enabling all

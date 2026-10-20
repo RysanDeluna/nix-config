@@ -14,6 +14,8 @@ pkgs: {
     lua-language-server
     nixd
     pyright
+    vscode-langservers-extracted
+    emmet-ls
 
     # format
     stylua
@@ -61,6 +63,7 @@ pkgs: {
     }
 
     luasnip
+    friendly-snippets
     {
       # blink autocompletion
       plugin = blink-cmp;
@@ -112,6 +115,8 @@ pkgs: {
       type = "lua";
       config = builtins.readFile ./lua/colorschemes/nordic-config.lua;
     }
+
+    autoclose-nvim
 
   ];
 }
