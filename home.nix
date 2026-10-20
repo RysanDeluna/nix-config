@@ -67,6 +67,8 @@ in
 
       # Other
       pkgs.obsidian
+      pkgs.postman
+      pkgs.rpi-imager
     ];
   };
 
@@ -380,7 +382,7 @@ in
             format-icons = [ "" ];
           };
           "backlight/slider" = {
-            min = 10;
+            min = 1;
             max = 100;
           };
 

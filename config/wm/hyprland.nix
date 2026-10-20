@@ -92,7 +92,7 @@
         "nm-applet --indicator"
         "clipse -listen"
         "flameshot"
-        "syncthingtray --wait"
+        "syncthingtray --wait --single-instance"
       ];
 
       monitor = "eDP-1,1920x1080@120,0x0,1.2";
@@ -121,6 +121,7 @@
         sensitivity = 0;
         touchpad = {
           natural_scroll = true;
+          disable_while_typing = false;
         };
       };
 

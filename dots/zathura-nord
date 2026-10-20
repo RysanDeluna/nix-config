@@ -23,7 +23,7 @@ set inputbar-fg                 "#E5E9F0"
 set statusbar-bg                "#2E3440"
 set statusbar-fg                "#E5E9F0"
 
-set highlight-color             "#D08770"
+set highlight-color             "rgba(119, 201, 255, 0.50)"
 set highlight-active-color      "#BF616A"
 
 set default-bg                  "#2E3440"
@@ -34,6 +34,6 @@ set render-loading-fg           "#434C5E"
 
 set recolor-lightcolor          "#2E3440"
 set recolor-darkcolor           "#ECEFF4"
-set recolor                     "true"
+set recolor                     "false"
 set font                        "JetBrainsMono Nerd Font"
 set guioptions                  none
