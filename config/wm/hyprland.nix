@@ -92,7 +92,6 @@
         "nm-applet --indicator"
         "clipse -listen"
         "flameshot"
-        "syncthingtray --wait --single-instance"
       ];
 
       monitor = "eDP-1,1920x1080@120,0x0,1.2";

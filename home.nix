@@ -107,7 +107,6 @@ in
     polkit-gnome.enable = true;
     syncthing = {
       enable = true;
-      tray.enable = true;
     };
   };
 
