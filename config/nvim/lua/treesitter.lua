@@ -1,5 +1,5 @@
 -- Highlight, edit, and navigate code
-require'nvim-treesitter.configs'.setup {
+require("nvim-treesitter").setup {
     opts = {
 	ensure_installed = {},
 	auto_install = false,

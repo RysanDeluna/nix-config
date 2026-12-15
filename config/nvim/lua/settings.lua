@@ -76,6 +76,7 @@ vim.cmd([[
     set nowritebackup
     set noerrorbells
     set noswapfile
+    set termguicolors
 ]])
 
 --

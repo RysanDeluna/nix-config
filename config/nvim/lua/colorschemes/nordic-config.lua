@@ -1,7 +1,7 @@
 local definitions = require("definitions")
 
 if definitions.colorscheme ~= "nordic" then
-    return false
+	return false
 end
 
-require('nordic').colorscheme({})
+require("nordic")

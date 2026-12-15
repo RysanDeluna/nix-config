@@ -1,10 +1,6 @@
-# https://github.com/nix-community/home-manager/blob/master/modules/programs/neovim.nix
-# The plugins can be directed to their dotfiles within the plugins declarations, observe the definition for pluginWithConfigType
-
 pkgs: {
   enable = true;
   vimAlias = true;
-
   extraPackages = with pkgs; [
     # Dependencies
     # TS
@@ -27,7 +23,7 @@ pkgs: {
     fd
   ];
 
-  extraLuaConfig = ''
+  initLua = ''
     ${builtins.readFile ./lua/settings.lua}
   '';
 
@@ -53,6 +49,12 @@ pkgs: {
       plugin = nvim-lspconfig;
       type = "lua";
       config = builtins.readFile ./lua/lsp.lua;
+    }
+
+    {
+      plugin = nvim-navic;
+      type = "lua";
+      config = builtins.readFile ./lua/navic.lua;
     }
 
     {

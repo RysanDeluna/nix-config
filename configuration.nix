@@ -86,7 +86,7 @@
     packages = with pkgs; [
       firefox
       chromium
-      neofetch
+      fastfetch
       networkmanagerapplet
       polkit
     ];
