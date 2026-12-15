@@ -39,8 +39,6 @@ in
       pkgs.hello
       pkgs.nordic # theme
       pkgs.rose-pine-cursor # Cursor pack
-      pkgs.waypaper # Wallpaper
-      pkgs.swww # Wallpaper
       pkgs.dconf-editor # GTK editor
       pkgs.nwg-look # theming
       pkgs.nautilus # file manager
@@ -100,9 +98,6 @@ in
     clipse.enable = true;
     flameshot.enable = true;
     udiskie.enable = true;
-    swww = {
-      enable = true;
-    };
     network-manager-applet.enable = true;
     polkit-gnome.enable = true;
     syncthing = {

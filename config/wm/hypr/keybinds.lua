@@ -5,93 +5,99 @@ local fileManager = "nautilus --new-window"
 local menu = "wofi --show"
 local scripts_dir = os.getenv("HOME") .. "/.dotfiles/scripts"
 
-hl.bind({ mods = { mod }, key = "mouse:272", desc = "Move Window", dispatcher = "movewindow", mouse = true })
-hl.bind({ mods = { mod }, key = "mouse:273", desc = "Resize Window", dispatcher = "resizewindow", mouse = true })
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { description = "Drag window" })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { description = "Resize window" })
 
-hl.bind({ mods = { "ALT" }, key = "TAB", desc = "Cycle windows", dispatcher = "cyclenext", ["repeat"] = true })
+--hl.bind({ mods = { "ALT" }, key = "TAB", desc = "Cycle windows", dispatcher = "cyclenext", ["repeat"] = true })
 
-hl.bind({ mods = { mod }, key = "W", desc = "Close active", dispatcher = "killactive" })
-hl.bind({ mods = { mod }, key = "Q", desc = "Exit", dispatcher = "exit" })
-hl.bind({ mods = { mod }, key = "RETURN", desc = "Terminal", dispatcher = "exec", arg = terminal })
-hl.bind({ mods = { mod }, key = "O", desc = "dmenu", dispatcher = "exec", arg = menu .. " drun --allow-images" })
+hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "Cycle" })
 
-hl.bind({
-	mods = { mod },
-	key = "P",
-	desc = "scripts dmenu",
-	dispatcher = "exec",
-	arg = scripts_dir .. "/999_dmenu_script.sh " .. scripts_dir .. "/",
-})
-hl.bind({
-	mods = { mod },
-	key = "V",
-	desc = "Clipboard history",
-	dispatcher = "exec",
-	arg = launch_with_class .. " clipse -e 'clipse'",
-})
-hl.bind({
-	mods = { mod },
-	key = "F1",
-	desc = "HELP",
-	dispatcher = "exec",
-	arg = launch_with_class .. " help_window -e 'kbhelper.sh'",
-})
-hl.bind({ mods = { mod, "ALT" }, key = "l", desc = "Lock", dispatcher = "exec", arg = "hyprlock" })
+hl.bind("SUPER + W", hl.dsp.window.kill(), { description = "Kill it" })
+hl.bind("SUPER + Q", hl.dsp.exit(), { description = "Exit." })
+hl.bind(
+	"SUPER + E",
+	hl.dsp.exec_cmd(terminal, { float = true, move = { 2, 10 }, size = { "monitor_w * 0.4", "monitor_h = 0.2" } })
+)
+hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind("SUPER + RETURN", hl.dsp.workspace.toggle_special("magic"))
+hl.bind("SUPER + O", hl.dsp.exec_cmd(menu .. " drun --allow-images", { float = true, center = true }))
+hl.bind("SUPER + P", hl.dsp.exec_cmd(scripts_dir .. "/999_dmenu_script.sh " .. scripts_dir .. "/"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("clipse", { float = true, center = true, size = "720 512" }))
+hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("hyprlock"))
 
-hl.bind({ mods = { mod }, key = "T", desc = "Floating", dispatcher = "togglefloating" })
-hl.bind({ mods = { mod }, key = "KP_Add", desc = "Fullscreen", dispatcher = "fullscreen", arg = "1" })
-hl.bind({ mods = { mod }, key = "F11", desc = "Ultra FS", dispatcher = "fullscreen", arg = "0" })
+hl.bind("SUPER + F", hl.dsp.window.float())
+hl.bind("SUPER + KP_Add", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind("SUPER + F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
-hl.bind({ mods = { mod }, key = "j", desc = "go down", dispatcher = "movefocus", arg = "d" })
-hl.bind({ mods = { mod }, key = "k", desc = "go up", dispatcher = "movefocus", arg = "u" })
-hl.bind({ mods = { mod }, key = "h", desc = "go left", dispatcher = "movefocus", arg = "l" })
-hl.bind({ mods = { mod }, key = "l", desc = "go right", dispatcher = "movefocus", arg = "r" })
+hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
+hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
+hl.bind("SUPER + H", hl.dsp.focus({ direction = "left" }))
+hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
 
-hl.bind({ mods = { mod, "SHIFT" }, key = "j", desc = "move d", dispatcher = "movewindow", arg = "d" })
-hl.bind({ mods = { mod, "SHIFT" }, key = "k", desc = "move u", dispatcher = "movewindow", arg = "u" })
-hl.bind({ mods = { mod, "SHIFT" }, key = "h", desc = "move l", dispatcher = "movewindow", arg = "l" })
-hl.bind({ mods = { mod, "SHIFT" }, key = "l", desc = "move r", dispatcher = "movewindow", arg = "r" })
+hl.bind("SUPER + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+hl.bind("SUPER + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind("SUPER + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 
-hl.bind({
-	mods = { mod, "CTRL" },
-	key = "j",
-	desc = "resize d",
-	dispatcher = "resizeactive",
-	arg = "0 40",
-	["repeat"] = true,
-})
-hl.bind({
-	mods = { mod, "CTRL" },
-	key = "k",
-	desc = "resize u",
-	dispatcher = "resizeactive",
-	arg = "0 -40",
-	["repeat"] = true,
-})
-hl.bind({
-	mods = { mod, "CTRL" },
-	key = "h",
-	desc = "resize l",
-	dispatcher = "resizeactive",
-	arg = "-40 0",
-	["repeat"] = true,
-})
-hl.bind({
-	mods = { mod, "CTRL" },
-	key = "l",
-	desc = "resize r",
-	dispatcher = "resizeactive",
-	arg = "40 0",
-	["repeat"] = true,
-})
+hl.bind("SUPER + CTRL + J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }))
+hl.bind("SUPER + CTRL + K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }))
+hl.bind("SUPER + CTRL + H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }))
+hl.bind("SUPER + CTRL + L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }))
 
 for i = 1, 9 do
 	local key = tostring(i)
 	local ws = tostring(i)
-	hl.bind({ mods = { mod }, key = key, desc = "goto WS", dispatcher = "workspace", arg = ws })
-	hl.bind({ mods = { mod, "SHIFT" }, key = key, desc = "Move Window to", dispatcher = "movetoworkspace", arg = ws })
+	hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
+	hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = ws }))
 end
 
-hl.bind({ mods = { mod }, key = "0", desc = "goto WS", dispatcher = "workspace", arg = "10" })
-hl.bind({ mods = { mod, "SHIFT" }, key = "0", desc = "Move Window to", dispatcher = "movetoworkspace", arg = "10" })
-hl.bind({ mods = { mod }, key = "TAB", desc = "Next Workspace", dispatcher = "workspace", arg = "previous" })
+hl.gesture({
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
+})
+--hl.bind({
+--	mods = { mod },
+--	key = "F1",
+--	desc = "HELP",
+--	dispatcher = "exec",
+--	arg = launch_with_class .. " help_window -e 'kbhelper.sh'",
+--})
+--
+--hl.bind({
+--	mods = { mod, "CTRL" },
+--	key = "j",
+--	desc = "resize d",
+--	dispatcher = "resizeactive",
+--	arg = "0 40",
+--	["repeat"] = true,
+--})
+--hl.bind({
+--	mods = { mod, "CTRL" },
+--	key = "k",
+--	desc = "resize u",
+--	dispatcher = "resizeactive",
+--	arg = "0 -40",
+--	["repeat"] = true,
+--})
+--hl.bind({
+--	mods = { mod, "CTRL" },
+--	key = "h",
+--	desc = "resize l",
+--	dispatcher = "resizeactive",
+--	arg = "-40 0",
+--	["repeat"] = true,
+--})
+--hl.bind({
+--	mods = { mod, "CTRL" },
+--	key = "l",
+--	desc = "resize r",
+--	dispatcher = "resizeactive",
+--	arg = "40 0",
+--	["repeat"] = true,
+--})
+--
+--
+--hl.bind({ mods = { mod }, key = "0", desc = "goto WS", dispatcher = "workspace", arg = "10" })
+--hl.bind({ mods = { mod, "SHIFT" }, key = "0", desc = "Move Window to", dispatcher = "movetoworkspace", arg = "10" })
+--hl.bind({ mods = { mod }, key = "TAB", desc = "Next Workspace", dispatcher = "workspace", arg = "previous" })

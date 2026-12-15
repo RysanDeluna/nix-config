@@ -2,7 +2,10 @@
 {
   home.packages = [
     pkgs.hyprpicker
+    pkgs.waypaper
+    pkgs.hyprpaper
   ];
+  services.hyprpaper.enable = true;
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
@@ -11,19 +14,22 @@
     systemd.variables = [ "--all" ];
 
     settings = {
-      env = [
-        "GDK_BACKEND,wayland,x11,*"
-        "QT_STYLE_OVERRIDE,kvantum"
-        "SDL_VIDEODRIVER,wayland"
-        "MOZ_ENABLE_WAYLAND,1"
-        "ELECTRON_OZONE_PLATFORM_HINT,wayland"
-        "OZONE_PLATFORM,wayland"
-        "GSK_RENDERER,vulkan"
-        "XDG_SESSION_TYPE,wayland"
+      mod = {
+        _var = "SUPER";
+      };
+      #env = [
+      #  "GDK_BACKEND,wayland,x11,*"
+      #  "QT_STYLE_OVERRIDE,kvantum"
+      #  "SDL_VIDEODRIVER,wayland"
+      #  "MOZ_ENABLE_WAYLAND,1"
+      #  "ELECTRON_OZONE_PLATFORM_HINT,wayland"
+      #  "OZONE_PLATFORM,wayland"
+      #  "GSK_RENDERER,vulkan"
+      #  "XDG_SESSION_TYPE,wayland"
 
-        "XDG_CURRENT_DESKTOP,Hyprland"
-        "XDG_SESSION_DESKTOP,Hyprland"
-      ];
+      #  "XDG_CURRENT_DESKTOP,Hyprland"
+      #  "XDG_SESSION_DESKTOP,Hyprland"
+      #];
 
       config = {
         general = {
