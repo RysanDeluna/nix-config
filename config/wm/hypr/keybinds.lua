@@ -1,9 +1,28 @@
 local mod = "SUPER"
 local terminal = "foot"
-local launch_with_class = "foot -a"
 local fileManager = "nautilus --new-window"
 local menu = "wofi --show"
 local scripts_dir = os.getenv("HOME") .. "/.dotfiles/scripts"
+
+local function in_scratch(window)
+	local windows = #hl.get_workspace_windows("special:magic")
+	for i = 1, #windows do
+		if windows[i] == window then
+			return true
+		end
+	end
+	return false
+end
+
+local function in_scratch_title(title)
+	local windows = hl.get_workspace_windows("special:magic")
+	for i = 1, #windows do
+		if windows[i].initial_title == title then
+			return true
+		end
+		return false
+	end
+end
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { description = "Drag window" })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { description = "Resize window" })
@@ -14,12 +33,30 @@ hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "Cycle" })
 
 hl.bind("SUPER + W", hl.dsp.window.kill(), { description = "Kill it" })
 hl.bind("SUPER + Q", hl.dsp.exit(), { description = "Exit." })
-hl.bind(
-	"SUPER + E",
-	hl.dsp.exec_cmd(terminal, { float = true, move = { 2, 10 }, size = { "monitor_w * 0.4", "monitor_h = 0.2" } })
-)
-hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind("SUPER + RETURN", hl.dsp.workspace.toggle_special("magic"))
+hl.bind("SUPER + RETURN", function()
+	if in_scratch_title(terminal) then
+		hl.dispatch(hl.dsp.exec_cmd(terminal))
+		return
+	else
+		hl.dispatch(hl.dsp.exec_cmd(terminal, {
+			workspace = "special:magic",
+			float = true,
+			move = { 2, 10 },
+			size = { "monitor_w * 0.4", "monitor_h = 0.2" },
+		}))
+	end
+end)
+
+hl.bind("SUPER + SHIFT + S", function() -- Move a window to and from special:magic
+	local active_in_special = hl.get_active_window().workspace == "special:magic"
+	if active_in_special then
+		hl.dispatch(hl.dsp.window.move({ workspace = hl.get_last_workspace().name }))
+	else
+		hl.dispatch(hl.dsp.window.move({ workspace = "special:magic", follow = false }))
+	end
+end)
+
+hl.bind("SUPER + SPACE", hl.dsp.workspace.toggle_special("magic"))
 hl.bind("SUPER + O", hl.dsp.exec_cmd(menu .. " drun --allow-images", { float = true, center = true }))
 hl.bind("SUPER + P", hl.dsp.exec_cmd(scripts_dir .. "/999_dmenu_script.sh " .. scripts_dir .. "/"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("clipse", { float = true, center = true, size = "720 512" }))
@@ -39,10 +76,10 @@ hl.bind("SUPER + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind("SUPER + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
 hl.bind("SUPER + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 
-hl.bind("SUPER + CTRL + J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }))
-hl.bind("SUPER + CTRL + K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }))
-hl.bind("SUPER + CTRL + H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }))
-hl.bind("SUPER + CTRL + L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }))
+hl.bind("SUPER + CTRL + J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+hl.bind("SUPER + CTRL + L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
 
 for i = 1, 9 do
 	local key = tostring(i)
